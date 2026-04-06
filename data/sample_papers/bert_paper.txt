@@ -1,0 +1,30 @@
+BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding - Summary
+
+Abstract:
+We introduce a new language representation model called BERT, which stands for Bidirectional Encoder Representations from Transformers. Unlike recent language representation models, BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers. As a result, the pre-trained BERT model can be fine-tuned with just one additional output layer to create state-of-the-art models for a wide range of tasks, such as question answering and language inference, without substantial task-specific architecture modifications.
+
+Introduction:
+Language model pre-training has been shown to be effective for improving many natural language processing tasks. These include sentence-level tasks such as natural language inference and paraphrasing, which aim to predict the relationships between sentences by analyzing them holistically, as well as token-level tasks such as named entity recognition and question answering, where models are required to produce fine-grained output at the token level.
+
+There are two existing strategies for applying pre-trained language representations to downstream tasks: feature-based and fine-tuning. The feature-based approach, such as ELMo, uses task-specific architectures that include the pre-trained representations as additional features. The fine-tuning approach, such as the Generative Pre-trained Transformer (OpenAI GPT), introduces minimal task-specific parameters, and is trained on the downstream tasks by simply fine-tuning all pre-trained parameters.
+
+BERT Model Architecture:
+BERT's model architecture is a multi-layer bidirectional Transformer encoder. In this work, we denote the number of layers as L, the hidden size as H, and the number of self-attention heads as A. We primarily report results on two model sizes: BERT-BASE (L=12, H=768, A=12, Total Parameters=110M) and BERT-LARGE (L=24, H=1024, A=16, Total Parameters=340M).
+
+Pre-training BERT:
+We pre-train BERT using two unsupervised tasks.
+
+Task 1 - Masked LM: In order to train a deep bidirectional representation, we simply mask some percentage of the input tokens at random, and then predict those masked tokens. We refer to this procedure as a masked LM (MLM), although it is often referred to as a Cloze task in the literature. In this case, the final hidden vectors corresponding to the mask tokens are fed into an output softmax over the vocabulary.
+
+Task 2 - Next Sentence Prediction (NSP): Many important downstream tasks such as Question Answering and Natural Language Inference are based on understanding the relationship between two sentences. In order to train a model that understands sentence relationships, we pre-train for a binarized next sentence prediction task.
+
+Fine-tuning BERT:
+Fine-tuning is straightforward since the self-attention mechanism in the Transformer allows BERT to model many downstream tasks by swapping out the appropriate inputs and outputs. For each task, we simply plug in the task-specific inputs and outputs into BERT and fine-tune all the parameters end-to-end.
+
+Results:
+BERT-BASE and BERT-LARGE outperform all existing systems on the GLUE benchmark by a substantial margin, obtaining 4.5% and 7.0% respective average accuracy improvement over the prior state of the art. BERT-LARGE significantly outperforms BERT-BASE across all tasks, especially those with very little training data.
+
+On the SQuAD v1.1 question answering benchmark, BERT achieves an F1 score of 93.2, surpassing the previous best system score of 91.6 and even surpassing human-level performance of 91.2.
+
+Conclusion:
+Recent empirical improvements due to transfer learning with language models have demonstrated that rich, unsupervised pre-training is an integral part of many language understanding systems. Our major contribution is further generalizing these findings to deep bidirectional architectures, allowing the same pre-trained model to successfully tackle a broad set of NLP tasks.

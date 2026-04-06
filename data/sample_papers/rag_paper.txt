@@ -1,0 +1,38 @@
+Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks - Summary
+
+Abstract:
+Large pre-trained language models have been shown to store factual knowledge in their parameters, and achieve state-of-the-art results when fine-tuned on downstream NLP tasks. However, their ability to access and precisely manipulate knowledge is still limited, and hence on knowledge-intensive tasks, their performance lags behind task-specific architectures. Additionally, providing provenance for their decisions and updating their world knowledge remain open research problems. Pre-trained models with a differentiable access mechanism to explicit non-parametric memory can overcome this issue. We explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG).
+
+Introduction:
+Pre-trained neural language models have been shown to learn a substantial amount of in-depth knowledge from data. They can do so without any access to an external memory, as a parameterized implicit knowledge base. While this development is exciting, such models do have downsides: They cannot easily expand or revise their memory, can not straightforwardly provide insight into their predictions, and may produce hallucinations.
+
+Hybrid models that combine parametric memory with non-parametric (i.e., retrieval-based) memories can address some of these issues because knowledge can be directly revised and expanded, and accessed knowledge can be inspected and interpreted.
+
+RAG Architecture:
+We build RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever. We combine these components in a probabilistic model trained end-to-end.
+
+RAG-Sequence Model: The RAG-Sequence model uses the same retrieved document to generate the complete sequence. The top-K documents are retrieved, and the generator produces an output sequence probability for each document, which are then marginalized.
+
+RAG-Token Model: The RAG-Token model can use different documents for each target token. This allows the generator to choose content from several documents when producing an answer.
+
+Retriever Component: The retriever component p(z|x) is based on DPR (Dense Passage Retrieval). DPR follows a bi-encoder architecture where the document encoder produces embeddings for each document d, and these are indexed using MIPS (Maximum Inner Product Search) to find the top-K documents for a query.
+
+Generator Component: The generator component p(yi|x,z,y1:i-1) could be modeled using any encoder-decoder. We use BART-large, a pre-trained seq2seq transformer with 400M parameters.
+
+Experiments:
+We compare RAG to other approaches across several knowledge-intensive tasks:
+
+Open-domain Question Answering: RAG achieves state-of-the-art results on Natural Questions, CuratedTREC, and WebQuestions benchmarks, outperforming extractive and closed-book QA systems.
+
+Abstractive Question Answering: On the MSMARCO NLG task, RAG models generate more specific, diverse and factual responses compared to BART alone.
+
+Knowledge-Intensive Tasks: RAG approaches achieve strong results on Jeopardy question generation and fact verification, demonstrating its versatility.
+
+Key Findings:
+1. RAG models generate more specific, diverse, and factual language than a state-of-the-art parametric-only seq2seq baseline (BART).
+2. RAG models are more factual and less prone to hallucination compared to purely parametric models.
+3. Replacing the non-parametric memory can be done on the fly without retraining, allowing for easy knowledge updates.
+4. RAG combines the best of both worlds: the generation flexibility of parametric models and the knowledge precision of retrieval-based approaches.
+
+Conclusion:
+We introduced RAG models, which bring together the best of retrieval and generation. We showed that RAG models can generate more factual, specific, and diverse responses while maintaining the generation flexibility of purely parametric seq2seq models. Our work opens up new avenues for investigating how parametric and non-parametric memories interact and how to most effectively combine them.
